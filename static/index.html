@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Realtime Face Liveness Verification</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1>Realtime Face Liveness Verification</h1>
+        <p>Test harness for liveness + ID verification over WebSockets and REST.</p>
+      </header>
+
+      <section class="panel">
+        <div class="video-area">
+          <video id="video" autoplay playsinline muted></video>
+          <canvas id="canvas" class="hidden"></canvas>
+          <div class="status" id="status">Idle</div>
+        </div>
+
+        <div class="controls">
+          <label class="field">
+            <span>Verification Type</span>
+            <select id="verificationType">
+              <option value="liveness">Liveness Only</option>
+              <option value="id">ID Only</option>
+              <option value="both">Liveness + ID</option>
+            </select>
+          </label>
+
+          <button id="startBtn">Start Session</button>
+          <button id="stopBtn" disabled>Stop</button>
+
+          <div class="id-upload">
+            <div class="id-video">
+              <video id="idVideo" autoplay playsinline muted></video>
+              <canvas id="idCanvas" class="hidden"></canvas>
+              <div class="status badge">ID Camera</div>
+            </div>
+            <div class="id-buttons">
+              <button id="startIdCamBtn" disabled>Start ID Camera</button>
+              <button id="stopIdCamBtn" disabled>Stop ID Camera</button>
+              <button id="captureFrontBtn" disabled>Capture Front</button>
+              <button id="captureBackBtn" disabled>Capture Back</button>
+              <button id="uploadIdBtn" disabled>Upload ID</button>
+            </div>
+          </div>
+
+          <div class="meta">
+            <div><strong>Session:</strong> <span id="sessionId">-</span></div>
+            <div><strong>Challenge:</strong> <span id="challenge">-</span></div>
+            <div><strong>Sequence:</strong> <span id="challengeSequence">-</span></div>
+            <div><strong>WebSocket:</strong> <span id="wsUrl">-</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-panel">
+        <div class="results-grid">
+          <div class="result-card">
+            <h2>Captured Images</h2>
+            <div class="image-grid">
+              <figure>
+                <img id="liveFaceImg" alt="Live Face" />
+                <figcaption>Live Face</figcaption>
+              </figure>
+              <figure>
+                <img id="idFaceImg" alt="ID Face" />
+                <figcaption>ID Face</figcaption>
+              </figure>
+              <figure>
+                <img id="idFrontImg" alt="ID Front" />
+                <figcaption>ID Front</figcaption>
+              </figure>
+              <figure>
+                <img id="idBackImg" alt="ID Back" />
+                <figcaption>ID Back</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <h2>ID Fields</h2>
+            <div id="idFields" class="fields"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="log-panel">
+        <h2>Server Events</h2>
+        <div id="log" class="log"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

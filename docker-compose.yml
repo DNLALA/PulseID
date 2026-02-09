@@ -1,0 +1,9 @@
+services:
+  face_id:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      OCR_LANGS: "en"
+    volumes:
+      - ./data:/app/data
